@@ -198,8 +198,8 @@ export default function Plot({
       },
       legend: {
         orientation: "h",
-        yanchor: "bottom",
-        y: -0.26,
+        yanchor: "top",
+        y: -0.2,
         xanchor: "center",
         x: 0.5,
       },

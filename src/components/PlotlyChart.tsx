@@ -52,7 +52,7 @@ export default function PlotlyChart({
         {
           autosize: true,
           height,
-          margin: { l: 58, r: 24, t: 36, b: 48 },
+          margin: { l: 60, r: 24, t: 44, b: 84 },
           paper_bgcolor: "rgba(0,0,0,0)",
           plot_bgcolor: "#ffffff",
           font: {
@@ -97,7 +97,7 @@ export default function PlotlyChart({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
       <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
         <span className="text-sm font-semibold text-slate-800">
           {title ?? "Visualization"}
@@ -112,16 +112,17 @@ export default function PlotlyChart({
           Export PNG
         </button>
       </div>
-      <div className="relative p-2">
+      <div className="relative p-2" style={{ minHeight: height + 16 }}>
         {!ready && (
-          <div
-            style={{ height }}
-            className="flex items-center justify-center text-sm text-slate-400"
-          >
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/90 text-sm text-slate-400">
             Loading interactive plot…
           </div>
         )}
-        <div ref={containerRef} className={ready ? "w-full" : "hidden"} />
+        <div
+          ref={containerRef}
+          className="w-full"
+          style={{ height }}
+        />
       </div>
     </div>
   );
